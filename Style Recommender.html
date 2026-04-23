@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Style Recommender</title>
+    <style>
+        /* Color Palette from Portfolio */
+        :root {
+            --bg-cream: #faeccb;
+            --primary-blue: #467cb5;
+            --dark-blue: #2c4e73;
+            --text-dark: #333333;
+            --white: #ffffff;
+        }
+
+        body {
+            background-color: var(--bg-cream);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .app-container {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+        }
+
+        h2 {
+            color: var(--primary-blue);
+            margin-top: 0;
+            margin-bottom: 5px;
+        }
+
+        p.subtitle {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: var(--dark-blue);
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        select:focus {
+            border-color: var(--primary-blue);
+        }
+
+        button {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: var(--dark-blue);
+        }
+
+        /* Result Area Styling */
+        #result-area {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: var(--primary-blue);
+            color: var(--white);
+            border-radius: 8px;
+            display: none; /* Hidden by default */
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        #result-title {
+            margin: 0 0 10px 0;
+            font-size: 22px;
+            color: var(--bg-cream);
+        }
+
+        #result-desc {
+            margin: 0;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <h2>Style Recommender</h2>
+        <p class="subtitle">Discover the perfect grooming style for your features.</p>
+
+        <div class="form-group">
+            <label for="face-shape">1. What is your face shape?</label>
+            <select id="face-shape">
+                <option value="oval">Oval</option>
+                <option value="square">Square</option>
+                <option value="round">Round</option>
+                <option value="diamond">Diamond</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="forehead">2. Forehead Size</label>
+            <select id="forehead">
+                <option value="average">Average / Proportionate</option>
+                <option value="large">Larger / High Hairline</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="jawline">3. Jawline Structure</label>
+            <select id="jawline">
+                <option value="sharp">Sharp & Defined</option>
+                <option value="soft">Soft & Rounded</option>
+            </select>
+        </div>
+
+        <button onclick="generateRecommendation()">Get Recommendation</button>
+
+        <div id="result-area">
+            <h3 id="result-title">Your Style</h3>
+            <p id="result-desc">Description goes here.</p>
+        </div>
+    </div>
+
+    <script>
+        function generateRecommendation() {
+            // 1. Get values from the dropdowns
+            const face = document.getElementById('face-shape').value;
+            const forehead = document.getElementById('forehead').value;
+            const jawline = document.getElementById('jawline').value;
+            
+            let styleName = "";
+            let styleDesc = "";
+
+            // 2. Pure Frontend Logic (Branching based on inputs)
+            if (face === 'square' && jawline === 'sharp') {
+                styleName = "Textured Crop or Buzz Cut";
+                styleDesc = "Your sharp jawline is a strong feature. Keep the sides tight with a fade. A textured crop adds volume on top without rounding out your angular features.";
+            } 
+            else if (face === 'round' && forehead === 'large') {
+                styleName = "Pompadour with High Fade";
+                styleDesc = "To balance a round face and a larger forehead, you need height on top and tight sides. The volume of a pompadour elongates the face perfectly.";
+            }
+            else if (face === 'oval') {
+                styleName = "Classic Taper Fade";
+                styleDesc = "Oval faces are highly versatile. A classic taper pushed back or styled with a side part highlights your balanced proportions naturally.";
+            }
+            else if (forehead === 'large' && jawline === 'soft') {
+                styleName = "Textured Fringe (Messy Bangs)";
+                styleDesc = "A textured fringe drawn forward helps conceal a larger forehead, while keeping a bit of length on the sides helps balance a softer jawline.";
+            }
+            else if (face === 'diamond') {
+                styleName = "Faux Hawk or Quiff";
+                styleDesc = "Diamond faces have wide cheekbones. A faux hawk or messy quiff adds needed width at the top to balance out your sharp jaw and cheekbones.";
+            }
+            else {
+                // Fallback / General Recommendation
+                styleName = "Modern Comb-Over Fade";
+                styleDesc = "A universally flattering cut. It provides a clean, professional look on the sides while leaving enough length on top to adapt to your specific face shape.";
+            }
+
+            // 3. Display the result
+            document.getElementById('result-title').innerText = styleName;
+            document.getElementById('result-desc').innerText = styleDesc;
+            document.getElementById('result-area').style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>
